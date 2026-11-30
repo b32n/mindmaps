@@ -1,40 +1,45 @@
 /* =============================================================================
-   Landing — the public pages (/ and /brain)
+   Landing: the public pages (/ and /brain)
    =============================================================================
 
-   A deliberately different register from the app. `tokens.css` is written to
-   recede so the board's content can carry the page; a landing page has the
-   opposite job — nothing is on it yet, so the page itself has to hold
-   attention. Dark, large, with the product's own motif (cards joined by
-   labelled links) as the hero rather than an abstract illustration.
+   A light page in the general register of b32n.io: an off-white ground, white
+   cards with hairline borders, 18px radii, a 1120px column, generous spacing,
+   Space Grotesk for headings and Inter for text (both self-hosted, see
+   main.tsx). The accent is the logo green; mint is only ever a soft tint behind
+   it. `tokens.css` is written to recede behind a board; this page has the
+   opposite job, so it keeps its own tokens.
 
-   Scoped under `.lp` so none of it can leak into the board. The accent is the
-   app's green lifted for a dark ground, so the two still read as one product.
+   Scoped under `.lp` so none of it can leak into the board. Every text and
+   control colour here is held to WCAG AA by e2e/tests/branding/contrast.spec.ts.
    ========================================================================== */
 
 .lp {
   /* ---- ground ---------------------------------------------------------- */
-  --lp-bg: #070d0c;
-  --lp-bg-2: #0b1413;
-  --lp-panel: #0f1a18;
-  --lp-line: #1c2b28;
-  --lp-line-2: #2a3d39;
+  --lp-bg: #f7f8fb;
+  --lp-bg-2: #ffffff;
+  --lp-panel: #ffffff;
+  --lp-line: #e3e7ef;
+  --lp-line-2: #d3d9e6;
 
   /* ---- text ------------------------------------------------------------ */
-  --lp-ink: #eaf2ef;
-  --lp-ink-2: #a8b8b3;
-  --lp-muted: #74867f;
+  --lp-ink: #0c1222;
+  --lp-ink-2: #3d4659;
+  --lp-muted: #5d667a;
 
-  /* ---- accent: the app's #0f7a57, lifted to carry on black ------------- */
-  --lp-accent: #34d399;
-  --lp-accent-2: #6ee7c0;
-  --lp-accent-dim: rgb(52 211 153 / 0.12);
-  --lp-accent-line: rgb(52 211 153 / 0.28);
+  /* ---- accent: the logo green, with mint as its soft tint -------------- */
+  --lp-accent: #0f7a57;
+  --lp-accent-2: #0c6448;
+  --lp-accent-dim: #e3f1ea;
+  --lp-accent-line: #b9dccb;
+  --lp-focus: #0f7a57;
+  --lp-edge: #7d869a; /* a control's edge: 3:1 against both the page and white */
 
-  --lp-font: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --lp-head: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --lp-font: "Inter Variable", Inter, ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
   --lp-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --lp-max: 1080px;
+  --lp-max: 1120px;
+  --lp-radius: 18px;
 
   background: var(--lp-bg);
   color: var(--lp-ink);
@@ -42,18 +47,6 @@
   min-height: 100%;
   overflow-x: clip;
   position: relative;
-}
-
-/* Grain. A flat dark page reads as cheap; a little noise gives it a surface.
-   Inline SVG so there is no network request and no asset to lose. */
-.lp::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
 .lp > * { position: relative; z-index: 1; }
@@ -72,25 +65,26 @@
 }
 .lp-nav.stuck {
   border-bottom-color: var(--lp-line);
-  background: rgb(7 13 12 / 0.72);
+  background: rgb(247 248 251 / 0.86);
 }
 .lp-nav-inner {
   max-width: var(--lp-max); margin: 0 auto; padding: 16px 24px;
   display: flex; align-items: center; gap: 28px;
 }
 .lp-brand {
+  font-family: var(--lp-head);
   display: flex; align-items: center; gap: 9px;
-  font-weight: 600; font-size: 15px; letter-spacing: -0.02em;
+  font-weight: 700; font-size: 17px; letter-spacing: -0.02em;
   color: var(--lp-ink); text-decoration: none;
 }
 .lp-brand-mark { display: block; }
 .lp-nav-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
-.lp-nav-links a {
+.lp-nav-links a:not(.lp-btn) {
   color: var(--lp-ink-2); text-decoration: none;
   font-size: 13.5px; font-weight: 450;
   transition: color 150ms ease;
 }
-.lp-nav-links a:hover { color: var(--lp-ink); }
+.lp-nav-links a:not(.lp-btn):hover { color: var(--lp-ink); }
 
 /* Nav items must never wrap: a two-line "Sign in" next to a pill button is the
    one thing that makes a header look broken rather than dense. */
@@ -107,28 +101,35 @@
    ========================================================================== */
 
 .lp-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 18px; border-radius: 9px;
-  font-size: 14px; font-weight: 550; letter-spacing: -0.01em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border-radius: 12px;
+  font-family: var(--lp-font); font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
   text-decoration: none; border: 1px solid transparent;
   cursor: pointer; white-space: nowrap;
-  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 .lp-btn:active { transform: translateY(1px); }
-
-.lp-btn-primary {
-  background: var(--lp-accent); color: #04140e;
-  box-shadow: 0 0 0 1px rgb(52 211 153 / 0.35), 0 8px 30px -8px rgb(52 211 153 / 0.5);
+.lp-btn:focus-visible, .lp-term-tab:focus-visible, .lp-term-copy:focus-visible, .lp-rail a:focus-visible,
+.lp-nav-links a:focus-visible, .lp-brand:focus-visible, .lp-foot a:focus-visible {
+  outline: 3px solid var(--lp-focus); outline-offset: 2px;
 }
-.lp-btn-primary:hover { background: var(--lp-accent-2); }
 
-.lp-btn-ghost {
-  background: rgb(255 255 255 / 0.03);
-  border-color: var(--lp-line-2); color: var(--lp-ink);
+/* White on #0f7a57 is 5.4:1; on the hover green 7.9:1. */
+.lp-btn-primary { background: var(--lp-accent); color: #fff; border-color: var(--lp-accent); }
+.lp-btn-primary:hover { background: var(--lp-accent-2); border-color: var(--lp-accent-2); color: #fff; }
+
+/* Ink on white. The border is #7d869a, 3.5:1 against the page and the white
+   cards, because the edge is what shows where the button is (WCAG 1.4.11); the
+   hairline #d3d9e6 is for cards, which are not controls. */
+.lp-btn-ghost { background: #fff; border-color: var(--lp-edge); color: var(--lp-ink); }
+.lp-btn-ghost:hover { border-color: var(--lp-ink-2); background: var(--lp-bg); }
+
+.lp-btn:disabled, .lp-btn[aria-disabled="true"] {
+  background: var(--lp-line); border-color: var(--lp-line); color: var(--lp-muted);
+  cursor: not-allowed; transform: none;
 }
-.lp-btn-ghost:hover { border-color: var(--lp-muted); background: rgb(255 255 255 / 0.06); }
 
-.lp-btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 11px; }
+.lp-btn-lg { padding: 14px 26px; font-size: 15px; border-radius: 14px; }
 
 /* =============================================================================
    Hero
@@ -136,16 +137,14 @@
 
 .lp-hero { position: relative; padding: 88px 0 40px; }
 
-/* The glow. Two offset radial washes rather than one, so the falloff isn't a
-   perfect circle — a single radial-gradient always looks like a spotlight. */
+/* A soft green wash and a mint one, offset so the falloff is not a perfect circle. */
 .lp-hero::before {
   content: "";
-  position: absolute; inset: -20% -10% auto -10%; height: 680px;
+  position: absolute; inset: -20% -10% auto -10%; height: 560px;
   pointer-events: none;
   background:
-    radial-gradient(48% 46% at 28% 18%, rgb(52 211 153 / 0.16), transparent 70%),
-    radial-gradient(42% 52% at 76% 6%, rgb(23 84 143 / 0.16), transparent 72%);
-  filter: blur(6px);
+    radial-gradient(48% 46% at 28% 18%, rgb(15 122 87 / 0.08), transparent 70%),
+    radial-gradient(42% 52% at 76% 6%, rgb(227 241 234 / 0.9), transparent 72%);
 }
 
 .lp-eyebrow {
@@ -153,24 +152,21 @@
   padding: 6px 12px 6px 8px; border-radius: 999px;
   background: var(--lp-accent-dim); border: 1px solid var(--lp-accent-line);
   color: var(--lp-accent-2);
-  font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em;
   margin-bottom: 26px;
 }
 .lp-eyebrow-dot {
   width: 6px; height: 6px; border-radius: 999px; background: var(--lp-accent);
-  box-shadow: 0 0 0 3px rgb(52 211 153 / 0.18);
+  box-shadow: 0 0 0 3px rgb(15 122 87 / 0.18);
 }
 
 .lp-h1 {
   font-size: clamp(40px, 7vw, 76px);
-  line-height: 1.02; letter-spacing: -0.042em; font-weight: 600;
+  font-family: var(--lp-head);
+  line-height: 1.04; letter-spacing: -0.04em; font-weight: 700;
   margin: 0 0 22px; max-width: 16ch;
 }
-.lp-h1 em {
-  font-style: normal;
-  background: linear-gradient(103deg, var(--lp-accent) 8%, var(--lp-accent-2) 52%, #7dd3fc 96%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.lp-h1 em { font-style: normal; color: var(--lp-accent); }
 
 .lp-lede {
   font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55;
@@ -186,7 +182,8 @@
 .lp-term {
   margin-top: 34px; max-width: 560px;
   border: 1px solid var(--lp-line); border-radius: 12px;
-  background: linear-gradient(180deg, var(--lp-panel), var(--lp-bg-2));
+  background: var(--lp-panel);
+  box-shadow: 0 1px 2px rgb(12 18 34 / 0.04), 0 12px 32px -16px rgb(12 18 34 / 0.12);
   overflow: hidden;
 }
 /* One tab per harness. Horizontally scrollable rather than wrapped, so the row
@@ -204,7 +201,7 @@
   color: var(--lp-muted); border-bottom: 2px solid transparent;
   transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
 }
-.lp-term-tab:hover { color: var(--lp-ink); background: rgb(255 255 255 / 0.04); }
+.lp-term-tab:hover { color: var(--lp-ink); background: rgb(12 18 34 / 0.04); }
 .lp-term-tab.on {
   color: var(--lp-accent); border-bottom-color: var(--lp-accent);
   background: var(--lp-accent-dim);
@@ -224,7 +221,7 @@
   padding: 3px 7px; border-radius: 6px;
   transition: color 150ms ease, background 150ms ease;
 }
-.lp-term-copy:hover { color: var(--lp-ink); background: rgb(255 255 255 / 0.06); }
+.lp-term-copy:hover { color: var(--lp-ink); background: rgb(12 18 34 / 0.05); }
 .lp-term-copy.done { color: var(--lp-accent); }
 .lp-term-body {
   padding: 15px 16px 17px; font-family: var(--lp-mono);
@@ -255,21 +252,17 @@
 
    The cards here are the app's own `CardNode`, styled by `tokens.css`, which is
    a light theme. Rather than fight that, the panel is the app's own canvas
-   colour: a window onto the real product sitting in the dark page. Restyling
-   the cards dark would make this a mock-up again, which is the whole thing it
-   is not.
+   colour: a window onto the real product, framed in the page.
    ========================================================================== */
 
 .lp-board {
   position: relative;
   height: 540px;
   border: 1px solid var(--lp-line-2);
-  border-radius: 16px;
+  border-radius: var(--lp-radius);
   background: var(--canvas);
   overflow: hidden;
-  /* Lifted, because a light panel on a dark page reads as floating or as a
-     hole depending entirely on whether it has a shadow. */
-  box-shadow: 0 24px 70px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.04);
+  box-shadow: 0 1px 2px rgb(12 18 34 / 0.04), 0 24px 60px -24px rgb(12 18 34 / 0.22);
 }
 
 /* Demo-only suppressions. Both controls work, and both are wrong here: delete
@@ -280,11 +273,13 @@
 .lp-board .thread-inner { display: none; }
 
 .lp-board .react-flow__attribution { display: none; }
+/* the cards' Open buttons are the app's; on this page they get a visible edge */
+.lp-board .card-open { border-color: var(--lp-edge); }
 .lp-board .react-flow__pane { cursor: default; }
 
 .lp-board-hint {
   position: absolute; left: 14px; bottom: 12px; z-index: 5; pointer-events: none;
-  font-family: var(--lp-mono); font-size: 11px; color: var(--muted);
+  font-family: var(--lp-mono); font-size: 11px; color: var(--lp-muted);
   background: rgb(255 255 255 / 0.82); padding: 4px 9px; border-radius: 999px;
   border: 1px solid var(--line-strong);
   transition: opacity 400ms ease;
@@ -298,16 +293,17 @@
    Sections
    ========================================================================== */
 
-.lp-section { padding: 88px 0; }
+.lp-section { padding: 96px 0; }
 .lp-section + .lp-section { border-top: 1px solid var(--lp-line); }
 
 .lp-kicker {
   font-family: var(--lp-mono); font-size: 12px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--lp-accent); margin: 0 0 14px;
+  text-transform: uppercase; color: var(--lp-accent); margin: 0 0 14px; font-weight: 600;
 }
 .lp-h2 {
+  font-family: var(--lp-head);
   font-size: clamp(26px, 3.6vw, 40px); line-height: 1.12;
-  letter-spacing: -0.032em; font-weight: 600; margin: 0 0 16px; max-width: 20ch;
+  letter-spacing: -0.03em; font-weight: 700; margin: 0 0 16px; max-width: 20ch;
 }
 .lp-sub { font-size: 16px; line-height: 1.6; color: var(--lp-ink-2); max-width: 58ch; margin: 0; }
 
@@ -315,13 +311,13 @@
 
 /* ---- the three-beat problem strip --------------------------------------- */
 
-.lp-beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: 14px; overflow: hidden; }
-.lp-beat { background: var(--lp-bg); padding: 28px 26px; }
+.lp-beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: var(--lp-radius); overflow: hidden; }
+.lp-beat { background: #fff; padding: 30px 28px; }
 .lp-beat-n {
   font-family: var(--lp-mono); font-size: 11.5px; color: var(--lp-accent);
   margin-bottom: 12px; display: block;
 }
-.lp-beat h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+.lp-beat h3 { font-family: var(--lp-head); font-size: 16px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
 .lp-beat p { font-size: 14px; line-height: 1.6; color: var(--lp-ink-2); margin: 0; }
 @media (max-width: 800px) { .lp-beats { grid-template-columns: 1fr; } }
 
@@ -329,18 +325,18 @@
 
 .lp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .lp-card {
-  border: 1px solid var(--lp-line); border-radius: 14px; padding: 24px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.022), transparent);
+  border: 1px solid var(--lp-line); border-radius: var(--lp-radius); padding: 26px;
+  background: #fff; box-shadow: 0 1px 2px rgb(12 18 34 / 0.03);
   transition: border-color 200ms ease, transform 200ms ease;
 }
-.lp-card:hover { border-color: var(--lp-line-2); transform: translateY(-2px); }
+.lp-card:hover { border-color: var(--lp-line-2); transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgb(12 18 34 / 0.18); }
 .lp-card-icon {
   width: 32px; height: 32px; border-radius: 9px; margin-bottom: 16px;
   display: grid; place-items: center;
   background: var(--lp-accent-dim); border: 1px solid var(--lp-accent-line);
   color: var(--lp-accent);
 }
-.lp-card h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+.lp-card h3 { font-family: var(--lp-head); font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
 .lp-card p { font-size: 14px; line-height: 1.62; color: var(--lp-ink-2); margin: 0; }
 .lp-card code {
   font-family: var(--lp-mono); font-size: 12.5px;
@@ -369,9 +365,10 @@
 .lp-cta {
   text-align: center; padding: 96px 24px;
   border-top: 1px solid var(--lp-line);
-  background: radial-gradient(60% 120% at 50% 0%, rgb(52 211 153 / 0.08), transparent 70%);
+  background: linear-gradient(180deg, var(--lp-accent-dim), rgb(227 241 234 / 0.4));
 }
 .lp-cta h2 {
+  font-family: var(--lp-head);
   font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.035em;
   font-weight: 600; margin: 0 0 14px; line-height: 1.1;
 }
@@ -393,8 +390,8 @@
    ========================================================================== */
 
 .lp-prose { max-width: 720px; }
-.lp-prose h2 { font-size: 27px; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 14px; }
-.lp-prose h3 { font-size: 17px; letter-spacing: -0.02em; font-weight: 600; margin: 32px 0 8px; }
+.lp-prose h2 { font-family: var(--lp-head); font-size: 27px; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 14px; }
+.lp-prose h3 { font-family: var(--lp-head); font-size: 17px; letter-spacing: -0.02em; font-weight: 600; margin: 32px 0 8px; }
 .lp-prose p { font-size: 15.5px; line-height: 1.68; color: var(--lp-ink-2); margin: 0 0 16px; }
 .lp-prose strong { color: var(--lp-ink); font-weight: 600; }
 .lp-prose code {
@@ -411,7 +408,7 @@
   padding: 7px 11px; border-radius: 8px; border-left: 2px solid transparent;
   transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
 }
-.lp-rail a:hover { color: var(--lp-ink); background: rgb(255 255 255 / 0.04); }
+.lp-rail a:hover { color: var(--lp-ink); background: rgb(12 18 34 / 0.04); }
 .lp-rail a.on { color: var(--lp-accent); border-left-color: var(--lp-accent); background: var(--lp-accent-dim); }
 /* `minmax(0, 1fr)`, never a bare `1fr`. A grid item's automatic minimum is its
    min-content width, so one wide table inside makes the whole column wider than
@@ -426,7 +423,7 @@
 
 /* ---- the tool table ----------------------------------------------------- */
 
-.lp-table-wrap { overflow-x: auto; border: 1px solid var(--lp-line); border-radius: 12px; }
+.lp-table-wrap { overflow-x: auto; border: 1px solid var(--lp-line); border-radius: 12px; background: #fff; }
 /* min-width keeps the two columns from collapsing into unreadable slivers; the
    wrapper's overflow-x carries the rest, so this scrolls inside its own box
    rather than pushing the page sideways. */
@@ -435,7 +432,7 @@
   text-align: left; padding: 12px 16px; font-weight: 550; color: var(--lp-muted);
   font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
   font-family: var(--lp-mono); border-bottom: 1px solid var(--lp-line);
-  background: rgb(255 255 255 / 0.018);
+  background: var(--lp-bg);
 }
 .lp-table td { padding: 12px 16px; border-bottom: 1px solid var(--lp-line); color: var(--lp-ink-2); vertical-align: top; }
 .lp-table tr:last-child td { border-bottom: 0; }
@@ -449,7 +446,7 @@
 
 .lp-spec {
   border: 1px solid var(--lp-line); border-radius: 12px;
-  background: rgb(255 255 255 / 0.015);
+  background: #fff;
   margin: 0 0 18px; padding: 4px 0;
 }
 .lp-spec div {
@@ -480,15 +477,15 @@
 .lp-compare thead th {
   font-family: var(--lp-mono); font-size: 11px; font-weight: 550;
   text-transform: uppercase; letter-spacing: 0.05em; color: var(--lp-muted);
-  background: rgb(255 255 255 / 0.018);
+  background: var(--lp-bg);
 }
 /* The last column is ours, so it gets the accent — the comparison should be
    readable at a glance without reading a single cell. */
 .lp-compare th:last-child { color: var(--lp-accent); }
-.lp-compare td:last-child { color: var(--lp-ink); background: rgb(52 211 153 / 0.045); }
+.lp-compare td:last-child { color: var(--lp-ink); background: rgb(227 241 234 / 0.55); }
 .lp-compare tbody th {
   font-weight: 550; color: var(--lp-ink-2); font-size: 12.5px;
-  width: 132px; background: rgb(255 255 255 / 0.012);
+  width: 132px; background: var(--lp-bg);
 }
 .lp-compare td { color: var(--lp-muted); }
 .lp-compare tr:last-child th, .lp-compare tr:last-child td { border-bottom: 0; }
@@ -506,7 +503,7 @@
     margin-bottom: 10px; overflow: hidden;
   }
   .lp-compare tbody th {
-    width: auto; background: rgb(255 255 255 / 0.03); color: var(--lp-ink);
+    width: auto; background: var(--lp-bg); color: var(--lp-ink);
     font-size: 14px; padding: 11px 14px; border-bottom: 1px solid var(--lp-line);
   }
   .lp-compare td { border-bottom: 1px solid var(--lp-line); padding: 11px 14px; }
@@ -525,7 +522,7 @@
 .lp-note {
   border: 1px solid var(--lp-line); border-left: 2px solid var(--lp-accent-line);
   border-radius: 0 12px 12px 0; padding: 18px 20px; margin: 0 0 18px;
-  background: rgb(255 255 255 / 0.015);
+  background: #fff;
 }
 .lp-note h4 {
   margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--lp-ink);

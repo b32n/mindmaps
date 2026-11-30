@@ -11,9 +11,9 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 import { BrandLogo } from "../../ui/BrandLogo";
 
-/** The mark. The public pages are dark, so it is the mint variant. */
+/** The mark. The public pages are light, so it is the green variant. */
 export function BrandMark({ size = 20 }: { size?: number }) {
-  return <BrandLogo variant="mint" size={size} className="lp-brand-mark" />;
+  return <BrandLogo variant="green" size={size} className="lp-brand-mark" />;
 }
 
 export function LandingNav() {
