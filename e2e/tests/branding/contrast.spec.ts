@@ -29,8 +29,8 @@ for (const width of [1280, 375]) {
       test(`${path}: every button meets WCAG AA contrast in each state`, async ({ page }) => {
         await settle(page, path);
         const readings = await readButtons(page);
-        // the page has buttons to check (the reset and verify pages show a message when opened bare)
-        if (["/", "/brain", "/login", "/register", "/forgot-password"].includes(path)) expect(readings.length).toBeGreaterThan(0);
+        // the page has buttons to check (the email-link pages show only a message on an instance without email, or when opened bare)
+        if (["/", "/brain", "/login", "/register"].includes(path)) expect(readings.length).toBeGreaterThan(0);
         for (const r of readings) expect(r.ratio, `${r.label} [${r.state}]`).toBeGreaterThanOrEqual(required(r));
         expect(problems(readings)).toEqual([]);
       });
