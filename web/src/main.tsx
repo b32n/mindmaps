@@ -30,6 +30,10 @@ const FileView = lazy(() => import("./pages/FileView"));
  */
 const SharedView = lazy(() => import("./pages/SharedView"));
 import "./index.css";
+// Self-hosted fonts for the public pages (no third-party font requests). Variable
+// files, so one request per script subset the page actually uses.
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/space-grotesk/wght.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
