@@ -2095,3 +2095,8 @@ a.auth-link-button { text-align: center; text-decoration: none; }
 }
 .auth-page .btn-google { border-color: #7d869a; }
 .auth-page .btn-google:hover { border-color: var(--ink-2); }
+/* Form controls do not inherit the page font on their own (the browser gives
+   them its system font), so on the public pages they are told to. Scoped, so the
+   signed-in app's controls are exactly as before. */
+.auth-page :is(button, input, select, textarea),
+.legal-page :is(button, input, select, textarea) { font-family: inherit; }

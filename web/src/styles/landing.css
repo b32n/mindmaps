@@ -538,3 +538,7 @@
   line-height: 1.9; color: var(--lp-ink-2);
   overflow-x: auto; white-space: pre; margin: 0 0 16px;
 }
+
+/* Buttons, inputs, selects and textareas take the page font (Inter) rather than
+   the browser's system font. Scoped to the landing pages. */
+.lp :is(button, input, select, textarea) { font-family: inherit; }

@@ -35,6 +35,16 @@ for (const width of [1280, 375]) {
         expect(problems(readings)).toEqual([]);
       });
 
+      test(`${path}: buttons and form controls use the page font, Inter`, async ({ page }) => {
+        await settle(page, path);
+        const fonts = await page.locator('button, input, select, textarea, [role="button"], a[class*="btn"]').evaluateAll((els) =>
+          els
+            .filter((e) => (e as HTMLElement).offsetParent !== null && (e as HTMLInputElement).type !== "hidden")
+            .map((e) => ({ what: `${e.tagName.toLowerCase()} ${(e.textContent || (e as HTMLInputElement).type || "").trim().slice(0, 30)}`, family: getComputedStyle(e).fontFamily })),
+        );
+        for (const f of fonts) expect(f.family, f.what).toMatch(/^"?Inter Variable"?,/);
+      });
+
       test(`${path}: is a light page`, async ({ page }) => {
         await settle(page, path);
         const colours = await page.evaluate(() => {
