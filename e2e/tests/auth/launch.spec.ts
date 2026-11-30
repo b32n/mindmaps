@@ -13,13 +13,15 @@ test.describe("launch metadata", () => {
     expect(await meta('property="og:site_name"')).toBe("mindmaps");
     expect(await meta('property="og:title"')).toMatch(/^mindmaps/);
     expect(await meta('property="og:description"')).toMatch(/MCP/);
-    expect(await meta('name="twitter:card"')).toBe("summary");
+    expect(await meta('name="twitter:card"')).toBe("summary_large_image");
     expect(await meta('name="twitter:title"')).toMatch(/^mindmaps/);
   });
 
-  test("no image or hosted-address tags are shipped until artwork is approved", async ({ page }) => {
+  test("no hosted address is hard-coded in the tags, and og:url stays unset", async ({ page, baseURL }) => {
     await page.goto("/");
-    await expect(page.locator('head meta[property="og:image"], head meta[name="twitter:image"], head meta[property="og:url"]')).toHaveCount(0);
+    await expect(page.locator('head meta[property="og:url"]')).toHaveCount(0);
+    expect(await page.locator("head").innerHTML()).not.toContain("mindmaps.b32n.io");
+    await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute("content", `${baseURL}/og-image.png`);
   });
 
   test("the canonical link is this origin, never the hosted site", async ({ page, baseURL }) => {
