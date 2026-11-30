@@ -4,6 +4,7 @@ import { auth } from "../api";
 import { useAuth } from "../AuthContext";
 import { RULES } from "./Auth";
 import { Turnstile, type TurnstileHandle } from "../Turnstile";
+import { BrandLogo } from "../ui/BrandLogo";
 
 /**
  * The pages behind the links in the emails: confirm an address, ask for a
@@ -38,7 +39,10 @@ export function VerifyEmailPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <Link to="/" className="auth-brand">mindmaps</Link>
+        <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
         {state === "done" ? (
           <>
             <h1>Email confirmed</h1>
@@ -102,7 +106,10 @@ export function ForgotPasswordPage() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
-        <Link to="/" className="auth-brand">mindmaps</Link>
+        <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
         <h1>Reset your password</h1>
         {!emailEnabled ? (
           <>
@@ -180,7 +187,10 @@ export function ResetPasswordPage() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
-        <Link to="/" className="auth-brand">mindmaps</Link>
+        <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
         <h1>Choose a new password</h1>
         {error && <div className="auth-error" role="alert">{error}</div>}
         {dead ? (

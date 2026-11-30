@@ -4,6 +4,7 @@ import { auth } from "../api";
 import { useAuth, useMode } from "../AuthContext";
 import { LegalLinks } from "./Legal";
 import { Turnstile, type TurnstileHandle } from "../Turnstile";
+import { BrandLogo } from "../ui/BrandLogo";
 
 /**
  * Mirrors the server's policy in worker/src/auth.ts. Shown live as the user
@@ -121,7 +122,10 @@ export function LoginPage() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
-        <Link to="/" className="auth-brand">mindmaps</Link>
+        <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
         <h1>Welcome back</h1>
         {params.get("notice") === "deleted" && (
           <p className="auth-alt">Your account and everything in it have been deleted.</p>
@@ -222,7 +226,10 @@ export function RegisterPage() {
     return (
       <div className="auth-page">
         <div className="auth-card">
-          <Link to="/" className="auth-brand">mindmaps</Link>
+          <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
           <h1>Check your email</h1>
           <p className="auth-alt" role="status">
             We've sent a message to <strong>{email.trim().toLowerCase()}</strong>. Open the link in it to confirm the
@@ -238,7 +245,10 @@ export function RegisterPage() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit}>
-        <Link to="/" className="auth-brand">mindmaps</Link>
+        <Link to="/" className="auth-brand">
+          <BrandLogo />
+          mindmaps
+        </Link>
         <h1>Create your account</h1>
 
         <GoogleButton next="/app" />

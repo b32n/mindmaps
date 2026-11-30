@@ -37,6 +37,8 @@ h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
   padding: var(--s2) var(--s2) var(--s4);
   font-weight: 600; font-size: var(--t-md); letter-spacing: -0.02em;
 }
+.rail-name { display: inline-flex; align-items: center; gap: 8px; }
+.brand-logo { display: block; flex: none; }
 .rail-add {
   display: grid; place-items: center;
   width: 22px; height: 22px; padding: 0;
@@ -1044,6 +1046,7 @@ a.card-open { display: block; box-sizing: border-box; text-align: center; text-d
   box-shadow: var(--e2);
 }
 .auth-brand {
+  display: inline-flex; align-items: center; gap: 7px;
   font-size: var(--t-sm); color: var(--muted); text-decoration: none;
   font-weight: 600; letter-spacing: -0.01em;
 }
