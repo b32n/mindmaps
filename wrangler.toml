@@ -17,11 +17,15 @@ compatibility_date = "2026-09-01"
 # across two sites would drop it (SameSite=Lax) or force SameSite=None.
 [assets]
 directory = "./web/dist"
+binding = "ASSETS"
 # Unknown paths are client-side routes (/app, /login), so serve the SPA shell.
 not_found_handling = "single-page-application"
 # ...except these, which must reach the Worker. /register is deliberately not
 # here: that is the app's sign-up page; OAuth registration is /oauth/register.
 run_worker_first = [
+  # The landing page, so the Worker can put this instance's own address in the
+  # link-preview image tags (worker/src/shell.ts).
+  "/",
   "/api/*",
   "/mcp",
   "/oauth/*",
