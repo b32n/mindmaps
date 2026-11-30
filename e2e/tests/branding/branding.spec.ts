@@ -80,12 +80,12 @@ test.describe("icons and manifest", () => {
 previewTagSpecs("main Worker", "http://127.0.0.1:" + (process.env.E2E_PORT ?? 8788));
 
 test.describe("header logo", () => {
-  test("the landing nav shows the mint mark beside the name, once in the accessibility tree", async ({ page }) => {
+  test("the landing nav shows the green mark beside the name, once in the accessibility tree", async ({ page }) => {
     await page.goto("/");
     const brand = page.locator("header.lp-nav a.lp-brand");
     const mark = brand.locator("img.brand-logo");
     await expect(mark).toBeVisible();
-    await expect(mark).toHaveAttribute("src", "/brand/square-mint.svg");
+    await expect(mark).toHaveAttribute("src", "/brand/square-green.svg");
     await expect(mark).toHaveAttribute("aria-hidden", "true");
     await expect(mark).toHaveAttribute("alt", "");
     await expect(page.getByRole("link", { name: "mindmaps", exact: true }).first()).toBeVisible();
