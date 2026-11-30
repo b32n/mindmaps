@@ -73,7 +73,10 @@ export function previewTagSpecs(label: string, origin: string) {
         expect(res.status(), path).toBe(200);
         const html = await res.text();
         expect(html, path).toContain('<div id="root">');
-        expect(html, path).not.toContain('property="og:image"');
+        // Only "/" is rewritten with absolute image URLs. No other route may carry an
+        // image tag at all, least of all a relative or wrong-origin one. (Match meta
+        // elements, not the words: index.html's comment mentions og:image.)
+        expect(html.match(/<meta[^>]*(?:og:image|twitter:image)[^>]*>/g) ?? [], path).toEqual([]);
       }
       expect((await request.get("/api/boards")).status()).toBe(401);
       const me = await request.get("/api/auth/me");
