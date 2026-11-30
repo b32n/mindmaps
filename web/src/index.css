@@ -2062,3 +2062,36 @@ a.auth-link-button { text-align: center; text-decoration: none; }
 
 .turnstile { margin: 4px 0; }
 .verify-banner .turnstile { margin: 0 8px; }
+
+/* ---- public pages: sign-in, email links, privacy and terms ------------------
+   The same light look as the landing page (see styles/landing.css): off-white
+   ground, white cards, 18px radii, Space Grotesk headings over Inter text.
+   Done by re-pointing the shared tokens inside these two page roots only, so the
+   signed-in app keeps exactly the values it had. The greys are the landing
+   page's (#5d667a is 5.4:1 on #f7f8fb; the app's --muted is a little under AA
+   there). */
+.auth-page, .legal-page {
+  --bg: #f7f8fb;
+  --ink: #0c1222;
+  --ink-2: #3d4659;
+  --muted: #5d667a;
+  --line: #e3e7ef;
+  --line-strong: #d3d9e6;
+  --r-xl: 18px;
+  font-family: "Inter Variable", Inter, var(--font);
+}
+.auth-card h1, .legal-body h1, .legal-body h2, .auth-brand {
+  font-family: "Space Grotesk Variable", "Space Grotesk", var(--font);
+}
+.auth-brand { font-size: var(--t-md); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.auth-card { box-shadow: 0 1px 2px rgb(12 18 34 / 0.04), 0 18px 40px -22px rgb(12 18 34 / 0.2); padding: var(--s6) 36px; }
+.auth-card h1 { font-weight: 700; letter-spacing: -0.03em; }
+.legal-head { max-width: 1120px; padding-top: var(--s5); align-items: center; }
+.legal-body { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin: var(--s5) auto var(--s7); max-width: 760px; padding: var(--s6) 36px var(--s7); }
+.legal-body h1 { font-weight: 700; letter-spacing: -0.03em; }
+@media (max-width: 600px) {
+  .legal-body { border-radius: 14px; margin: var(--s4) var(--s3) var(--s6); padding: var(--s5) var(--s4) var(--s6); }
+  .auth-card { padding: var(--s5) var(--s4); }
+}
+.auth-page .btn-google { border-color: #7d869a; }
+.auth-page .btn-google:hover { border-color: var(--ink-2); }
