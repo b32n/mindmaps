@@ -16,6 +16,7 @@
     "types": "wrangler types",
     "typecheck": "wrangler types && tsc -p worker --noEmit",
     "setup": "node scripts/setup-research.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
     "typecheck:e2e": "tsc -p e2e --noEmit",
     "ci:typecheck": "npm run typecheck && npm run typecheck:e2e",
     "ci:build": "npm run build",

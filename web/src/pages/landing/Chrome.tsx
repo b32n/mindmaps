@@ -9,23 +9,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
+import { BrandLogo } from "../../ui/BrandLogo";
 
-/** The mark: two cards and the link between them, which is the whole product. */
-export function BrandMark({ size = 18 }: { size?: number }) {
-  return (
-    <svg
-      className="lp-brand-mark"
-      width={size}
-      height={size}
-      viewBox="0 0 18 18"
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect x="0.75" y="2.75" width="6.5" height="5" rx="1.75" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="10.75" y="10.25" width="6.5" height="5" rx="1.75" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7.25 6.4h3.1a1.9 1.9 0 0 1 1.9 1.9v1.95" stroke="var(--lp-accent)" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
+/** The mark. The public pages are light, so it is the green variant. */
+export function BrandMark({ size = 20 }: { size?: number }) {
+  return <BrandLogo variant="green" size={size} className="lp-brand-mark" />;
 }
 
 export function LandingNav() {

@@ -60,6 +60,7 @@ import { addDomain, removeDomain, verifyDomain } from "./domains";
 import { guard, joinOffers, joinOrganisation, securityOf, setEnforce, setPolicy, ssoSummary } from "./org-policy";
 import { callbackUrl, completeSso, isEnabled, linkIdentity, removeConfig, resolveIdentity, saveConfig, setEnabled, startLogin, startTest } from "./sso";
 import { insertNode, webActor, writeArtefact, writeCard, type CardEdit } from "./versions";
+import { landingPage } from "./shell";
 
 export interface Env {
   DB: D1Database;
@@ -131,6 +132,8 @@ export interface Env {
    */
   MINDBOX_ORIGIN?: string;
   MINDBOX_SECRET?: string;
+  /** the built web app; see shell.ts */
+  ASSETS?: Fetcher;
   /** semantic recall; absent locally, where recall falls back to keywords */
   AI?: Ai;
   VECTORS?: VectorizeIndex;
@@ -211,6 +214,12 @@ export default {
     const seg = url.pathname.split("/").filter(Boolean); // ["api", ...]
 
     try {
+      // The landing page, with this instance's address in its image tags.
+      if (url.pathname === "/") {
+        const page = await landingPage(req, env);
+        if (page) return page;
+      }
+
       // HTML artefacts, served from the mindbox. Dispatched first and
       // deliberately without a session: this path authenticates with a signed,
       // expiring URL because the origin it answers on must never hold a cookie.

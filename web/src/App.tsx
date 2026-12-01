@@ -6,6 +6,7 @@ import { VerifyBanner } from "./pages/EmailAuth";
 import { OrganisationSetup, OrganisationWaiting } from "./OrganisationGate";
 import { Board } from "./Board";
 import { Modal } from "./ui/Modal";
+import { BrandLogo } from "./ui/BrandLogo";
 import { SettingsDialog } from "./SettingsDialog";
 import { TrashDialog } from "./TrashDialog";
 import { ArtefactsView } from "./ArtefactsView";
@@ -322,7 +323,10 @@ export function BoardApp() {
         {/* the brand IS the section label here — a separate "Mindmaps" heading
             underneath it would just say the same word twice */}
         <div className="rail-brand">
-          <span>mindmaps</span>
+          <span className="rail-name">
+            <BrandLogo />
+            mindmaps
+          </span>
           <button className="rail-add" onClick={() => setDialog("new")} title="New mindmap">
             <IconPlus size={16} />
           </button>

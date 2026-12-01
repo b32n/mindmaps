@@ -3,6 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f7a57" />
+    <link rel="icon" type="image/svg+xml" href="/brand/circle-green.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>mindmaps: memory for your agent, and for you</title>
     <meta
       name="description"
@@ -15,16 +23,16 @@
       property="og:description"
       content="An open-source mindmap that your AI agents read and write over MCP, so they remember between sessions. Self-host it on your own Cloudflare account."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="mindmaps: memory for your agent, and for you" />
     <meta
       name="twitter:description"
       content="An open-source mindmap that your AI agents read and write over MCP, so they remember between sessions. Self-host it on your own Cloudflare account."
     />
-    <!-- No canonical, og:url or image tags here: the canonical link is set at
-         runtime from the origin the page is served on (see Home.tsx), so a
-         self-hosted instance never claims another host's address. Image tags
-         (og:image, twitter:image, favicon) wait for approved artwork. -->
+    <!-- No canonical, og:url or og:image tags here: they need this instance's own
+         address. The canonical link is set at runtime from the origin the page is
+         served on (see Home.tsx), and the Worker adds the absolute og:image and
+         twitter:image tags when it serves "/" (worker/src/shell.ts). -->
   </head>
   <body>
     <div id="root"></div>
